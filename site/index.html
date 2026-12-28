@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Moon Rabbit’s Library</title>
-<meta name="claude:search" content="The Moon Rabbit’s Library: a home media library and barcode scanner, led by an old samurai rabbit with an eyepatch, in indigo, red and parchment. Scan the barcode or photograph the cover of, or one whole shelf of, a book, movie, TV set, album or game and it is identified and added to a drawn shelf of coloured spines. Tabs for albums, video games, movies and books, with games filtered by console. Shared libraries hold several people, so a scan says who already has a thing. Import audiobook lists, search, track loans and a want list, and export a spreadsheet. Similar to a personal library catalog or collection tracker.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@800&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<meta name="claude:search" content="The Moon Rabbit’s Library: a home media library and barcode scanner, with a rabbit-and-moon logo over an open book that is also a game controller, in plum and peach. Scan the barcode or photograph the cover of, or one whole shelf of, a book, movie, TV set, album or game and it is identified and added to a drawn shelf of coloured spines. Tabs for albums, video games, movies and books, with games filtered by console. Shared libraries hold several people, so a scan says who already has a thing. Import audiobook lists, search, track loans and a want list, and export a spreadsheet. Similar to a personal library catalog or collection tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--wall:#1c2350;--on:#fff1df;--bg:light-dark(#fff8ee,#12162f);--ink:light-dark(#2b1130,#fff1df);--soft:light-dark(#6b5561,#c3bcd0);--line:light-dark(#e6d3bd,#3a4170);--board:#8f4d2b;--go:#c92a18;--goink:#fff;--flag:#f7c548}
+:root{color-scheme:light dark;--wall:#2b1130;--on:#fff3ef;--bg:light-dark(#fff8f6,#1b0b1f);--ink:light-dark(#2b1130,#fff0ec);--soft:light-dark(#6d5270,#cdb3cc);--line:light-dark(#efd8d3,#4d3150);--board:#ffb5a8;--go:#ffb5a8;--goink:#2b1130;--flag:#ffd447}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Kaisei Tokumin",Georgia,serif;font-weight:800;line-height:1.08;margin:0}
+h1,h2{font-family:Unbounded,"Arial Black",sans-serif;font-weight:700;line-height:1.12;letter-spacing:-.02em;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button,.file{min-height:44px;border:1.5px solid var(--ink);border-radius:6px;background:transparent;padding:8px 16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .go{background:var(--go);color:var(--goink);border-color:var(--go)}
@@ -30,7 +30,7 @@ input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);
 #whole{border-color:var(--on)}
 #mascot{width:clamp(148px,24vw,250px);height:auto;flex:none;display:block}
 .top{display:flex;gap:clamp(12px,3vw,36px);align-items:center}
-h1{font-size:clamp(29px,5.4vw,52px)}
+h1{font-size:clamp(23px,4.4vw,46px);color:#ffb5a8}
 .top p{margin:8px 0 14px}
 #scan{font-size:18px;padding:12px 22px}
 #shelf{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;min-height:200px;
@@ -45,71 +45,16 @@ background:repeating-linear-gradient(transparent 0 190px,var(--board) 190px 200p
 .k-audiobook{background:#ee9148;color:#2b1130}.k-book{background:#c92a18;color:#fff}.k-movie{background:#7a4a9e;color:#fff}.k-tv{background:#8fc1e8;color:#1c2350}.k-music{background:#ffd447;color:#2b1130}.k-game{background:#0f7c74;color:#fff}.k-other{background:#fff;color:#2b1130}
 #shelf{max-height:400px;overflow:hidden}#shelf.all{max-height:none}
 #shelf #blank{padding:0 4px;max-width:34em;height:190px;display:grid;align-content:center;gap:6px}
-#blank b{font:800 24px/1.15 "Kaisei Tokumin",Georgia,serif}
+#blank b{font:700 19px/1.2 Unbounded,"Arial Black",sans-serif}
 </style>
 <header class="wall"><div class="in">
   <div class="top">
   <!-- Mascot: swap this one drawing to change the logo -->
-  <svg id="mascot" role="img" aria-label="An old samurai rabbit with an eyepatch and grey beard, reading a scroll before the moon" viewBox="24 0 552 660" style="--moon:#ffb5a8;--ink:#2b1130;--robe:#39457f;--robe2:#2a3263;--wing:#4b2a63;--paper:#fff1df;--red:#c92a18;--fur:#ffffff;--blush:#f59a92;--gold:#d99a2b;--grey:#cfc9d6;--leather:#6b4030;--stitch:#e0b48a;--scar:#d9695f"><g>
-<circle class="moon" cx="300" cy="262" r="226" fill="var(--moon)"/>
-<g stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
-<path fill="var(--robe)" d="M132 384 C96 440 78 520 92 578 L508 578 C522 520 504 440 468 384 Z"/>
-<path fill="var(--robe2)" d="M64 612 C70 560 150 530 300 530 C450 530 530 560 536 612 Z"/>
-<path fill="none" d="M196 548 L172 610 M248 540 L238 610 M352 540 L362 610 M404 548 L428 610" stroke-width="5"/>
-<path fill="var(--paper)" d="M236 318 L364 318 L330 470 L270 470 Z"/>
-<path fill="var(--red)" d="M232 322 L262 316 L338 470 L300 470 Z"/>
-<path fill="var(--red)" d="M368 322 L338 316 L262 470 L300 470 Z"/>
-<path fill="var(--wing)" d="M244 318 C190 322 110 334 40 366 L92 424 C140 408 176 414 196 470 L286 470 Z"/>
-<path fill="var(--wing)" d="M356 318 C410 322 490 334 560 366 L508 424 C460 408 424 414 404 470 L314 470 Z"/>
-</g>
-<g fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" opacity=".55"><path d="M226 332 C176 342 130 354 84 380 M374 332 C424 342 470 354 516 380"/></g>
-<g fill="var(--moon)"><path d="M176 366 a18 18 0 1 0 14 28 a15 15 0 1 1 -14 -28Z"/><path d="M424 366 a18 18 0 1 1 -14 28 a15 15 0 1 0 14 -28Z"/></g>
-<g>
-<g stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
-<path fill="var(--fur)" d="M240 200 C218 171 203 138 197 104 L213 96 L195 84 C193 62 196 42 204 24 L214 32 L218 13 C224 13 229 17 233 22 C270 66 288 128 292 186 Z"/>
-<path fill="var(--fur)" d="M360 200 C382 171 397 138 402 104 L384 94 L403 78 C404 58 402 40 396 24 C391 10 377 10 367 22 C330 66 312 128 308 186 Z"/>
-<path fill="var(--blush)" stroke="none" d="M246 176 C232 154 223 128 218 106 L229 95 L216 82 C215 70 216 58 219 46 C248 84 264 130 270 172 Z M354 176 C368 154 378 130 382 106 L364 93 L385 74 C385 64 383 55 381 46 C352 84 336 130 330 172 Z"/>
-<path fill="var(--fur)" d="M300 166 C356 166 388 200 390 246 C402 258 402 276 388 288 C372 318 338 338 300 340 C262 338 228 318 212 288 C198 276 198 258 210 246 C212 200 244 166 300 166 Z"/>
-</g>
-<g fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-width="4">
-<path d="M284 190 C294 194 306 194 316 190 M290 202 C297 205 304 205 311 202"/>
-<path d="M292 226 L297 246 M308 226 L303 246"/>
-<path d="M238 276 C248 284 262 286 274 281 M230 286 C238 295 248 299 258 299"/>
-</g>
-<path fill="var(--ink)" d="M232 234 L288 256 C284 270 272 276 260 274 C246 271 236 256 232 234 Z"/>
-<path fill="var(--gold)" d="M250 243 L277 254 C275 264 268 268 261 267 C254 264 250 254 250 243 Z"/><circle cx="264" cy="256" r="5" fill="var(--ink)"/>
-<path fill="none" stroke="var(--ink)" stroke-width="11" stroke-linecap="butt" d="M246 178 L322 226 M368 268 L391 284"/>
-<path fill="var(--leather)" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round" d="M306 226 C324 214 358 214 376 224 L379 238 L374 243 L377 252 C372 276 356 290 341 291 L336 286 L330 289 C314 280 304 254 306 226 Z"/>
-<g fill="none" stroke="var(--stitch)" stroke-width="3" stroke-linecap="round"><path stroke-dasharray="7 7" d="M315 233 C330 225 354 225 368 232 C368 256 356 276 342 281 C326 274 316 254 315 233 Z"/><path d="M328 246 L346 264 M337 244 L332 252 M345 252 L339 260 M352 246 L357 256"/></g>
-<path fill="none" stroke="var(--scar)" stroke-width="6" stroke-linecap="round" d="M352 184 L347 206 M334 294 L327 316"/>
-<path fill="none" stroke="var(--scar)" stroke-width="4" stroke-linecap="round" d="M342 191 L358 196 M323 301 L338 306"/>
-<g fill="var(--grey)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round">
-<path d="M292 240 C276 218 250 206 226 206 L232 212 C214 210 196 218 184 236 C198 230 208 230 216 234 L212 242 C240 230 268 236 292 240 Z"/>
-<path d="M308 224 C324 204 350 198 374 202 L368 208 C386 206 404 214 416 232 C402 226 392 226 384 230 L386 236 C360 220 332 218 308 224 Z"/>
-<path d="M276 318 C262 322 250 334 246 350 L256 346 C254 366 260 384 270 398 L276 388 C280 408 290 424 302 440 C312 424 322 408 325 388 L331 397 C341 382 346 366 344 346 L354 350 C350 334 338 322 324 318 C312 330 288 330 276 318 Z"/>
-<path d="M300 304 C280 296 250 302 228 320 C208 336 196 356 192 384 C206 362 222 350 238 344 L234 354 C258 346 284 332 300 312 C316 332 342 346 366 354 L362 344 C378 350 394 362 408 384 C404 356 392 336 372 320 C350 302 320 296 300 304 Z"/>
-</g>
-<path fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" d="M284 346 C284 366 290 386 298 402 M314 346 C315 362 312 378 307 392 M246 322 C232 328 220 338 212 350 M354 322 C368 328 380 338 388 350"/>
-<path fill="var(--ink)" d="M284 284 C291 279 309 279 316 284 C315 295 307 302 300 304 C293 302 285 295 284 284 Z"/>
-</g>
-<g stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
-<path fill="var(--paper)" d="M150 438 C220 450 380 450 450 438 L450 556 C380 568 220 568 150 556 Z"/>
-<g fill="var(--red)"><rect x="132" y="412" width="20" height="172" rx="6"/><rect x="448" y="412" width="20" height="172" rx="6"/></g>
-<g fill="var(--paper)"><rect x="126" y="432" width="32" height="130" rx="8"/><rect x="442" y="432" width="32" height="130" rx="8"/></g>
-<path fill="var(--fur)" d="M118 474 C132 462 164 464 170 480 C176 500 172 522 156 528 C138 532 116 526 112 508 C110 494 112 482 118 474Z"/>
-<path fill="var(--fur)" d="M482 474 C468 462 436 464 430 480 C424 500 428 522 444 528 C462 532 484 526 488 508 C490 494 488 482 482 474Z"/>
-<path fill="none" stroke-width="4" d="M150 486 L168 488 M150 502 L169 504 M450 486 L432 488 M450 502 L431 504"/>
-</g>
-<g fill="var(--ink)"><path d="M190 464h10v74h-10z M206 465h4v73h-4z M217 465h14v60h-14z M238 466h5v74h-5z M250 466h9v74h-9z M266 466h4v52h-4z M277 466h15v74h-15z M299 466h5v74h-5z M311 466h9v64h-9z M327 466h4v74h-4z M338 466h13v74h-13z M358 465h5v56h-5z M370 465h9v73h-9z"/></g>
-<rect x="388" y="510" width="26" height="28" rx="4" fill="var(--red)"/>
-<g stroke="var(--ink)" stroke-width="6" stroke-linejoin="round">
-<path fill="var(--red)" d="M42 604 C150 624 270 630 376 622 L377 640 C270 650 146 644 40 622 Z"/>
-<path fill="var(--paper)" d="M390 620 C440 616 500 608 552 596 L556 614 C504 628 446 636 392 639 Z"/>
-<rect fill="var(--gold)" x="376" y="608" width="15" height="42" rx="6"/>
-<path fill="none" stroke-width="4" d="M408 620 L424 636 M424 617 L408 638 M446 615 L462 630 M462 612 L446 633 M484 609 L500 623 M500 606 L484 628 M522 602 L536 616 M536 599 L522 620"/>
-</g>
-</g>
-</svg>
+  <svg id="mascot" role="img" aria-label="A rabbit in front of a moon that is also a record, behind an open book marked with game controls" viewBox="16 0 448 480" style="--moon:#ffb5a8;--night:#2b1130"><g transform="translate(26 -14) scale(0.89)"><circle cx="240" cy="240" r="220" fill="var(--moon)"></circle><g fill="none" stroke="var(--night)" stroke-width="3" opacity="0.35"><circle cx="240" cy="240" r="196"></circle><circle cx="240" cy="240" r="172"></circle><circle cx="240" cy="240" r="148"></circle><circle cx="240" cy="240" r="124"></circle></g><path fill="var(--night)" d="M300 340 C288 390 300 430 330 500 L50 500 C52 410 84 340 134 296 C120 256 132 214 160 190 C128 168 96 134 92 100 C91 80 110 74 126 86 C162 112 188 142 203 174 C188 130 190 84 208 54 C218 38 236 40 242 58 C254 100 251 138 243 172 C290 178 322 210 342 252 C362 268 366 292 352 308 C338 324 320 334 300 340 Z"></path><circle cx="240" cy="240" r="22" fill="var(--moon)"></circle><circle cx="240" cy="240" r="8" fill="var(--night)"></circle></g>
+<path fill="var(--night)" d="M240 356 C190 316 100 306 0 322 L0 480 L480 480 L480 322 C380 306 290 316 240 356 Z"></path>
+<path fill="var(--moon)" d="M232 378 C186 340 108 330 34 342 C24 344 20 350 20 360 L20 436 C20 446 28 450 38 448 C110 438 184 444 232 474 Z"></path>
+<path fill="var(--moon)" d="M248 378 C294 340 372 330 446 342 C456 344 460 350 460 360 L460 436 C460 446 452 450 442 448 C370 438 296 444 248 474 Z"></path>
+<path fill="var(--night)" d="M107 357h22v22h22v22h-22v22h-22v-22h-22v-22h22z"></path><circle cx="340" cy="404" r="15" fill="var(--night)"></circle><circle cx="384" cy="376" r="15" fill="var(--night)"></circle></svg>
   <div><h1>The Moon Rabbit’s Library</h1><p id="count" role="status">Opening your library…</p>
   <button class="go" id="scan" disabled>Scan an item</button></div></div>
   <ul id="shelf" aria-label="Your shelf"></ul>
@@ -163,8 +108,8 @@ footer{padding-block:8px 40px;display:flex;flex-wrap:wrap;gap:12px;align-items:c
 
 <style>
 dialog{width:min(560px,100%);max-width:100%;max-height:94dvh;margin:auto;border:0;border-radius:10px;background:var(--bg);color:var(--ink);padding:20px;overflow:auto}
-dialog::backdrop{background:#0b0e22d9}
-.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.dh h2{font-size:27px}
+dialog::backdrop{background:#12061599}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.dh h2{font-size:21px}
 .stackb{display:grid;gap:10px}
 #cam{position:relative;background:#160818;border-radius:8px;overflow:hidden;aspect-ratio:4/3}
 #cam video{width:100%;height:100%;object-fit:cover;display:block}
@@ -172,7 +117,7 @@ dialog::backdrop{background:#0b0e22d9}
 .file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
 .file{position:relative}
 #typed{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.tick{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}.tick input{width:24px;height:24px;min-height:0;flex:none;accent-color:#c92a18}
+.tick{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}.tick input{width:24px;height:24px;min-height:0;flex:none;accent-color:#8a4a92}
 #msg{min-height:1.5em;margin:0;font-weight:500}
 #recent{list-style:none;margin:0;padding:0}#recent li{border-top:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}
 #recent button{margin-top:6px}
@@ -248,7 +193,7 @@ fieldset label{display:grid;gap:4px;font-weight:600;font-size:14px}fieldset inpu
 <style>
 #srows{list-style:none;margin:0;padding:0}
 #srows li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;border-top:1px solid var(--line);padding:12px 0}
-#srows input[type=checkbox]{width:24px;height:24px;min-height:0;margin-top:10px;accent-color:#c92a18}
+#srows input[type=checkbox]{width:24px;height:24px;min-height:0;margin-top:10px;accent-color:#8a4a92}
 #srows small{display:block;color:var(--soft);font-size:14px;margin-top:4px;overflow-wrap:anywhere}
 #srows .f{background:var(--flag);color:#2b1130;padding:2px 8px;border-radius:4px;display:inline-block}
 .stick{position:sticky;bottom:-20px;background:var(--bg);padding:12px 0 20px}

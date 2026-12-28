@@ -16,7 +16,7 @@ A home library site. Scan barcodes, photograph covers or whole shelves, and see 
 | Folder | Contents |
 | --- | --- |
 | `site/index.html` | The whole site in one file |
-| `logos/*.svg` | The four current logo options |
+| `logos/*.svg` | The four final logo options. The site uses option 1, the open book controller |
 | `logos/canvas/` | Source files of every logo concept |
 | `tests/` | Browser test with stand-in data |
 
