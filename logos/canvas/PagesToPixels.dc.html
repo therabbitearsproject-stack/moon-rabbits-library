@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Option 4: Pages to pixels</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Zen+Maru+Gothic:wght@700&display=swap">
+<style>
+body{margin:0}
+a{color:#ffb5a8}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="width: 1200px; height: 960px; box-sizing: border-box; display: flex; flex-direction: column; background: #2b1130; color: #ffb5a8; font-family: Unbounded, sans-serif">
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 480 480"><path fill="var(--moon)" d="M221 46 A200 200 0 0 0 221 446 Z"></path><svg x="0" y="0" width="220" height="480" viewBox="0 0 220 480"><path fill="none" stroke="var(--night)" stroke-width="7" d="M244 46 A200 200 0 0 0 244 446"></path><path fill="none" stroke="var(--night)" stroke-width="7" d="M268 46 A200 200 0 0 0 268 446"></path><path fill="none" stroke="var(--night)" stroke-width="7" d="M292 46 A200 200 0 0 0 292 446"></path></svg>
+<path fill="var(--moon)" d="M220 46h25v25h-25zM220 71h25v25h-25zM220 96h25v25h-25zM220 121h25v25h-25zM220 146h25v25h-25zM220 171h25v25h-25zM220 196h25v25h-25zM220 221h25v25h-25zM220 246h25v25h-25zM220 271h25v25h-25zM220 296h25v25h-25zM220 321h25v25h-25zM220 346h25v25h-25zM220 371h25v25h-25zM220 396h25v25h-25zM220 421h25v25h-25zM245 46h25v25h-25zM245 71h25v25h-25zM245 96h25v25h-25zM245 121h25v25h-25zM245 146h25v25h-25zM245 171h25v25h-25zM245 196h25v25h-25zM245 221h25v25h-25zM245 246h25v25h-25zM245 271h25v25h-25zM245 296h25v25h-25zM245 321h25v25h-25zM245 346h25v25h-25zM245 371h25v25h-25zM245 396h25v25h-25zM245 421h25v25h-25zM270 46h25v25h-25zM270 71h25v25h-25zM270 96h25v25h-25zM270 121h25v25h-25zM270 146h25v25h-25zM270 171h25v25h-25zM270 196h25v25h-25zM270 221h25v25h-25zM270 246h25v25h-25zM270 271h25v25h-25zM270 296h25v25h-25zM270 321h25v25h-25zM270 346h25v25h-25zM270 371h25v25h-25zM270 396h25v25h-25zM270 421h25v25h-25zM295 71h25v25h-25zM295 96h25v25h-25zM295 121h25v25h-25zM295 146h25v25h-25zM295 171h25v25h-25zM295 196h25v25h-25zM295 221h25v25h-25zM295 246h25v25h-25zM295 271h25v25h-25zM295 296h25v25h-25zM295 321h25v25h-25zM295 346h25v25h-25zM295 371h25v25h-25zM295 396h25v25h-25zM320 71h25v25h-25zM320 96h25v25h-25zM320 121h25v25h-25zM320 146h25v25h-25zM320 171h25v25h-25zM320 196h25v25h-25zM320 221h25v25h-25zM320 246h25v25h-25zM320 271h25v25h-25zM320 296h25v25h-25zM320 321h25v25h-25zM320 346h25v25h-25zM320 371h25v25h-25zM320 396h25v25h-25zM345 96h25v25h-25zM345 121h25v25h-25zM345 146h25v25h-25zM345 171h25v25h-25zM345 196h25v25h-25zM345 221h25v25h-25zM345 246h25v25h-25zM345 271h25v25h-25zM345 296h25v25h-25zM345 321h25v25h-25zM345 346h25v25h-25zM345 371h25v25h-25zM370 121h25v25h-25zM370 146h25v25h-25zM370 171h25v25h-25zM370 196h25v25h-25zM370 221h25v25h-25zM370 246h25v25h-25zM370 271h25v25h-25zM370 296h25v25h-25zM370 321h25v25h-25zM370 346h25v25h-25zM395 171h25v25h-25zM395 196h25v25h-25zM395 221h25v25h-25zM395 246h25v25h-25zM395 271h25v25h-25zM395 296h25v25h-25zM412 120h20v20h-20zM436 86h14v14h-14zM396 76h16v16h-16zM432 160h14v14h-14zM452 128h10v10h-10zM372 46h14v14h-14zM440 300h14v14h-14zM424 340h18v18h-18zM456 336h10v10h-10z"></path>
+<svg x="0" y="0" width="480" height="450" viewBox="0 0 480 450"><g transform="translate(16 38) scale(0.87)"><path fill="var(--night)" d="M300 340 C288 390 300 430 330 500 L50 500 C52 410 84 340 134 296 C120 256 132 214 160 190 C128 168 96 134 92 100 C91 80 110 74 126 86 C162 112 188 142 203 174 C188 130 190 84 208 54 C218 38 236 40 242 58 C254 100 251 138 243 172 C290 178 322 210 342 252 C362 268 366 292 352 308 C338 324 320 334 300 340 Z"></path><path fill="var(--moon)" d="M218 218h44v44h-44z"></path><path fill="var(--night)" d="M233 233h14v14h-14z"></path></g></svg></symbol></svg>
+<div style="height: 640px; box-sizing: border-box; padding: 0 72px; display: flex; align-items: center; gap: 60px">
+<svg role="img" aria-label="A rabbit in a moon whose left side is turning pages and right side breaks into pixels" viewBox="0 0 480 480" style="width: 470px; height: 470px; flex: none; --moon: #ffb5a8; --night: #2b1130"><use href="#mark"></use></svg>
+<div style="display: flex; flex-direction: column; gap: 24px"><h1 style="margin: 0; font-size: 78px; line-height: 1.06; font-weight: 700; letter-spacing: -2px; white-space: nowrap"><span style="font-size: 36px; letter-spacing: 0; color: #ffffff">The</span><br>Moon<br>Rabbit’s<br>Library</h1>
+<div lang="ja" style="font-family: 'Zen Maru Gothic', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 8px; color: #ffffff">月兎文庫</div></div>
+</div>
+<div style="height: 320px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 15px; font-weight: 500">
+<div style="background: #ffb5a8; color: #2b1130; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px"><div style="width: 168px; height: 168px; border-radius: 38px; background: #2b1130; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" viewBox="0 0 480 480" style="width: 132px; height: 132px; --moon: #ffb5a8; --night: #2b1130"><use href="#mark"></use></svg></div><div>App icon</div></div>
+<div style="background: #ffffff; color: #2b1130; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px"><svg aria-hidden="true" viewBox="0 0 480 480" style="width: 168px; height: 168px; --moon: #2b1130; --night: #ffffff"><use href="#mark"></use></svg><div>One color</div></div>
+<div style="background: #48204f; color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px"><div style="height: 168px; display: flex; align-items: center; gap: 16px"><svg aria-hidden="true" viewBox="0 0 480 480" style="width: 68px; height: 68px; flex: none; --moon: #ffb5a8; --night: #48204f"><use href="#mark"></use></svg><div style="font-size: 19px; font-weight: 700; line-height: 1.25; white-space: nowrap">The Moon<br>Rabbit’s Library</div></div><div>Site header</div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":960}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

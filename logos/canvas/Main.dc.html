@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moon Rabbit Media logo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Zen+Maru+Gothic:wght@700&display=swap">
+<style>
+body{margin:0}
+a{color:#ffb5a8}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="width: 1200px; height: 960px; box-sizing: border-box; display: flex; flex-direction: column; background: #2b1130; color: #ffb5a8; font-family: Unbounded, sans-serif">
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="moonrabbit" viewBox="0 0 480 480">
+      <g>
+        <circle cx="240" cy="240" r="220" fill="var(--moon)"></circle>
+        <g fill="none" stroke="var(--night)" stroke-width="3" opacity="0.35">
+          <circle cx="240" cy="240" r="196"></circle><circle cx="240" cy="240" r="172"></circle><circle cx="240" cy="240" r="148"></circle><circle cx="240" cy="240" r="124"></circle>
+        </g>
+        <path fill="var(--night)" d="M300 340 C288 390 300 430 330 500 L50 500 C52 410 84 340 134 296 C120 256 132 214 160 190 C128 168 96 134 92 100 C91 80 110 74 126 86 C162 112 188 142 203 174 C188 130 190 84 208 54 C218 38 236 40 242 58 C254 100 251 138 243 172 C290 178 322 210 342 252 C362 268 366 292 352 308 C338 324 320 334 300 340 Z"></path>
+        <circle cx="240" cy="240" r="22" fill="var(--moon)"></circle><circle cx="240" cy="240" r="8" fill="var(--night)"></circle>
+      </g>
+    </symbol>
+  </svg>
+  <div style="height: 640px; box-sizing: border-box; padding: 0 72px; display: flex; align-items: center; gap: 56px">
+    <svg role="img" aria-label="Moon Rabbit Media mark: a rabbit in profile inside a moon that is also a record" viewBox="0 0 480 480" style="width: 460px; height: 460px; flex: none; --moon: #ffb5a8; --night: #2b1130"><use href="#moonrabbit"></use></svg>
+    <div style="display: flex; flex-direction: column; gap: 22px">
+      <h1 style="margin: 0; font-size: 76px; line-height: 1.06; font-weight: 700; letter-spacing: -2px">Moon<br>Rabbit<br>Media</h1>
+      <div lang="ja" style="font-family: 'Zen Maru Gothic', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 8px; color: #ffffff">月うさぎ</div>
+    </div>
+  </div>
+  <div style="height: 320px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 15px; font-weight: 500">
+    <div style="background: #ffb5a8; color: #2b1130; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px">
+      <div style="width: 168px; height: 168px; border-radius: 38px; background: #2b1130; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" viewBox="0 0 480 480" style="width: 144px; height: 144px; --moon: #ffb5a8; --night: #2b1130"><use href="#moonrabbit"></use></svg></div>
+      <div>App icon</div>
+    </div>
+    <div style="background: #ffffff; color: #2b1130; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px">
+      <svg aria-hidden="true" viewBox="0 0 480 480" style="width: 168px; height: 168px; --moon: #2b1130; --night: #ffffff"><use href="#moonrabbit"></use></svg>
+      <div>One color</div>
+    </div>
+    <div style="background: #48204f; color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px">
+      <div style="height: 168px; display: flex; align-items: center; gap: 14px"><svg aria-hidden="true" viewBox="0 0 480 480" style="width: 60px; height: 60px; --moon: #ffb5a8; --night: #48204f"><use href="#moonrabbit"></use></svg><div style="font-size: 21px; font-weight: 700; line-height: 1.2">Moon Rabbit<br>Media</div></div>
+      <div>Site header</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":960}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Option 3: Controller rabbit</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Zen+Maru+Gothic:wght@700&display=swap">
+<style>
+body{margin:0}
+a{color:#ffb5a8}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="width: 1200px; height: 960px; box-sizing: border-box; display: flex; flex-direction: column; background: #2b1130; color: #ffb5a8; font-family: Unbounded, sans-serif">
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 480 480"><circle cx="240" cy="240" r="220" fill="var(--moon)"></circle><g fill="none" stroke="var(--night)" stroke-width="3" opacity="0.35"><circle cx="240" cy="240" r="196"></circle><circle cx="240" cy="240" r="172"></circle></g><g transform="translate(240 240) scale(0.84) translate(-240 -236)"><g transform="rotate(-7 186 250)"><rect x="155" y="62" width="62" height="200" rx="12" fill="var(--night)"></rect><rect x="155" y="92" width="62" height="8" fill="var(--moon)"></rect><rect x="155" y="108" width="62" height="8" fill="var(--moon)"></rect></g><g transform="rotate(7 294 250)"><rect x="263" y="62" width="62" height="200" rx="12" fill="var(--night)"></rect><rect x="263" y="92" width="62" height="8" fill="var(--moon)"></rect><rect x="263" y="108" width="62" height="8" fill="var(--moon)"></rect></g>
+<path fill="var(--night)" d="M146 234 C200 218 280 218 334 234 C378 244 402 300 410 368 C414 412 372 426 344 394 C328 374 312 364 290 364 L190 364 C168 364 152 374 136 394 C108 426 66 412 70 368 C78 300 102 244 146 234 Z"></path>
+<path fill="var(--moon)" d="M150 262h20v20h20v20h-20v20h-20v-20h-20v-20h20z"></path><circle cx="320" cy="270" r="10" fill="var(--moon)"></circle><circle cx="320" cy="314" r="10" fill="var(--moon)"></circle><circle cx="298" cy="292" r="10" fill="var(--moon)"></circle><circle cx="342" cy="292" r="10" fill="var(--moon)"></circle>
+<path fill="var(--moon)" d="M226 316 h28 c0 9 -7 15 -14 18 c-7 -3 -14 -9 -14 -18 z"></path></g></symbol></svg>
+<div style="height: 640px; box-sizing: border-box; padding: 0 72px; display: flex; align-items: center; gap: 60px">
+<svg role="img" aria-label="A rabbit whose face is a game controller and whose ears are two books" viewBox="0 0 480 480" style="width: 470px; height: 470px; flex: none; --moon: #ffb5a8; --night: #2b1130"><use href="#mark"></use></svg>
+<div style="display: flex; flex-direction: column; gap: 24px"><h1 style="margin: 0; font-size: 78px; line-height: 1.06; font-weight: 700; letter-spacing: -2px; white-space: nowrap"><span style="font-size: 36px; letter-spacing: 0; color: #ffffff">The</span><br>Moon<br>Rabbit’s<br>Library</h1>
+<div lang="ja" style="font-family: 'Zen Maru Gothic', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 8px; color: #ffffff">月兎文庫</div></div>
+</div>
+<div style="height: 320px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 15px; font-weight: 500">
+<div style="background: #ffb5a8; color: #2b1130; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px"><div style="width: 168px; height: 168px; border-radius: 38px; background: #2b1130; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" viewBox="0 0 480 480" style="width: 132px; height: 132px; --moon: #ffb5a8; --night: #2b1130"><use href="#mark"></use></svg></div><div>App icon</div></div>
+<div style="background: #ffffff; color: #2b1130; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px"><svg aria-hidden="true" viewBox="0 0 480 480" style="width: 168px; height: 168px; --moon: #2b1130; --night: #ffffff"><use href="#mark"></use></svg><div>One color</div></div>
+<div style="background: #48204f; color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px"><div style="height: 168px; display: flex; align-items: center; gap: 16px"><svg aria-hidden="true" viewBox="0 0 480 480" style="width: 68px; height: 68px; flex: none; --moon: #ffb5a8; --night: #48204f"><use href="#mark"></use></svg><div style="font-size: 19px; font-weight: 700; line-height: 1.25; white-space: nowrap">The Moon<br>Rabbit’s Library</div></div><div>Site header</div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":960}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
