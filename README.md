@@ -1,3 +1,5 @@
+<img src="logos/family-badge.svg" alt="M-R, the Moon Rabbit family badge" width="140">
+
 # The Moon Rabbit's Library
 
 Scan your books and video games, share the shelf with family, and stop buying doubles. No account needed: each library opens with its own private link.
@@ -21,7 +23,7 @@ Live site: https://therabbitearsproject-stack.github.io/moon-rabbits-library/
 | `docs/config.js` | Which Supabase project to use. Both values are safe to be public |
 | `database/setup.sql` | The tables and privacy rules. Run it in the Supabase SQL editor after changing it |
 | `site/` | The earlier version that runs inside Claude, with cover and shelf photos |
-| `logos/` | Logo options and their source files. The site uses option 1 |
+| `logos/` | Logo options and their source files. The site uses option 1, with `family-badge.svg` in the footer |
 | `tests/` | Checks for the privacy rules and both sites |
 
 Never put the Supabase secret key or the database password in this repo.

@@ -87,6 +87,7 @@ background:repeating-linear-gradient(transparent 0 190px,var(--board) 190px 200p
 #list b,#list small{display:block;overflow-wrap:anywhere}#list small{color:var(--soft);font-size:14px}
 .tag{font-size:14px;font-weight:600;padding:2px 8px;border-radius:4px;border:1px solid var(--line)}
 .tag.f{background:var(--flag);color:#2b1130}
+footer .fam{width:64px;height:64px;flex:none}
 footer{padding-block:8px 40px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--soft);font-size:14px}
 </style>
 <div id="note" role="status" hidden><div class="in"><span id="notetext"></span><button id="notebtn">OK</button></div></div>
@@ -113,7 +114,7 @@ footer{padding-block:8px 40px;display:flex;flex-wrap:wrap;gap:12px;align-items:c
   </div>
   <ul id="list" aria-label="Items"></ul>
   <div id="more" hidden style="padding-bottom:20px"><button id="morebtn">Show more</button></div>
-  <footer><button id="byhand" disabled>Add by hand</button><button id="import" disabled>Import a list</button><button id="csv" hidden>Export as spreadsheet (CSV)</button><span>Anyone with a library’s link can open it, so keep private details out of notes.</span></footer>
+  <footer><img class="fam" src="badge.svg" width="64" height="64" alt="M-R, the Moon Rabbit family badge"><button id="byhand" disabled>Add by hand</button><button id="import" disabled>Import a list</button><button id="csv" hidden>Export as spreadsheet (CSV)</button><span>Anyone with a library’s link can open it, so keep private details out of notes.</span></footer>
 </main>
 
 <style>
