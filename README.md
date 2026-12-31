@@ -1,39 +1,42 @@
 # The Moon Rabbit's Library
 
-A home library site. Scan barcodes, photograph covers or whole shelves, and see who in the family already owns something before buying it twice.
+Scan your books and video games, share the shelf with family, and stop buying doubles. No account needed: each library opens with its own private link.
 
-## What it does
+Live site: https://therabbitearsproject-stack.github.io/moon-rabbits-library/
 
-- Adds books, audiobooks, albums, video games, movies and TV by barcode, cover photo, shelf photo, typing or an imported list
-- Keeps separate libraries, each with its own people
-- Warns about duplicates across people, editions and libraries
-- Has a check-only mode for use in a store
-- Tracks loans, a want list and where things live
-- Exports everything to CSV
+## How it works
+
+- Anyone can start a library. It gets two secret links: one that can add and change items, and one that can only look.
+- Whoever has a link can open that library. Nobody can list or guess the others.
+- Links can be replaced, which locks out the old ones. A lost link cannot be recovered.
+- Barcodes are looked up in this order: ones people here have already confirmed, then Open Library and Google Books for books, UPCitemdb for games and movies (about 100 free lookups a day, shared by everyone), and MusicBrainz for albums.
+- When someone fixes a barcode, the product details are remembered for everybody. Who owns it is not.
 
 ## What is here
 
 | Folder | Contents |
 | --- | --- |
-| `site/index.html` | The whole site in one file |
-| `logos/*.svg` | The four final logo options. The site uses option 1, the open book controller |
-| `logos/canvas/` | Source files of every logo concept |
-| `tests/` | Browser test with stand-in data |
+| `docs/` | The live site, published by GitHub Pages. Pushing to `main` updates it |
+| `docs/backend.js` | Storage, links and barcode lookup |
+| `docs/config.js` | Which Supabase project to use. Both values are safe to be public |
+| `database/setup.sql` | The tables and privacy rules. Run it in the Supabase SQL editor after changing it |
+| `site/` | The earlier version that runs inside Claude, with cover and shelf photos |
+| `logos/` | Logo options and their source files. The site uses option 1 |
+| `tests/` | Checks for the privacy rules and both sites |
 
-## How it runs
+Never put the Supabase secret key or the database password in this repo.
 
-The live site is a Claude artifact. It does not update from this repo, so a change has to be made in both places.
+## Running the tests
 
-It uses services that Claude provides to the page: `db` for storage, `sample` for lookups and photo reading, `camera` and `downloads`. Opened anywhere else, the page loads but cannot save or look anything up. Running it as a regular website would need its own database, sign-in and lookup services.
-
-Library data is stored with the live site and is never kept in this repo.
-
-## Running the test
+They need a local Postgres, never the real database. Load `tests/local-postgres.sql`, then `database/setup.sql` without its `create extension` line.
 
 ```
-cd tests
-npm install --no-save @zxing/library@0.21.3
-pip install playwright pillow
+pip install psycopg2-binary playwright pillow
 playwright install chromium
-python test_site.py
+export DATABASE_URL="host=localhost user=web dbname=postgres"
+cd tests
+python test_privacy.py
+python test_live_site.py
 ```
+
+Start each run with an empty database.

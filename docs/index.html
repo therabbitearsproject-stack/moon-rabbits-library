@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Moon Rabbit’s Library</title>
+<meta name="description" content="Scan your books and video games, share your shelf with family, and stop buying doubles.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; media-src blob:; connect-src https://gwbxjtmstrrbohxrcakb.supabase.co https://openlibrary.org https://www.googleapis.com https://musicbrainz.org; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#2b1130">
+<meta name="apple-mobile-web-app-title" content="Moon Rabbit">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--wall:#2b1130;--on:#fff3ef;--bg:light-dark(#fff8f6,#1b0b1f);--ink:light-dark(#2b1130,#fff0ec);--soft:light-dark(#6d5270,#cdb3cc);--line:light-dark(#efd8d3,#4d3150);--board:#ffb5a8;--go:#ffb5a8;--goink:#2b1130;--flag:#ffd447}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Unbounded,"Arial Black",sans-serif;font-weight:700;line-height:1.12;letter-spacing:-.02em;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.file{min-height:44px;border:1.5px solid var(--ink);border-radius:6px;background:transparent;padding:8px 16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.go{background:var(--go);color:var(--goink);border-color:var(--go)}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 10px}
+:focus-visible,.file:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.in{max-width:1240px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wall{background:var(--wall);color:var(--on);padding-block:16px 28px}
+.wall :focus-visible{outline-color:var(--flag)}
+#whole{border-color:var(--on)}
+body.fresh main>:not(footer),body.fresh footer button{display:none}body.fresh main{padding-top:20px}
+body.fresh #shelf{max-height:none;background:none}body.fresh #shelf li{height:auto;padding:0}body.fresh #shelf #blank{height:auto;gap:10px;padding:0}
+body.fresh #scan{display:none}#blank form{flex:1 1 240px}
+#mascot{width:clamp(148px,24vw,250px);height:auto;flex:none;display:block}
+.top{display:flex;gap:clamp(12px,3vw,36px);align-items:center}
+h1{font-size:clamp(23px,4.4vw,46px);color:#ffb5a8}
+.top p{margin:8px 0 14px}
+#scan{font-size:18px;padding:12px 22px}
+#shelf{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;min-height:200px;
+background:repeating-linear-gradient(transparent 0 190px,var(--board) 190px 200px)}
+#shelf li{height:200px;padding-bottom:10px;display:flex;align-items:flex-end}
+.spine{min-height:0;border:0;border-radius:2px 2px 0 0;padding:10px 0;writing-mode:vertical-rl;justify-content:flex-start;gap:8px;font:600 17px/1 "Barlow Condensed","Arial Narrow",sans-serif;box-shadow:inset -3px 0 0 #0002,inset 2px 0 0 #fff3;transition:translate .15s;position:relative}
+.spine:hover{translate:0 -6px}
+.spine span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-height:100%}
+.spine.flag::after{content:"";position:absolute;bottom:0;inset-inline:0;height:14px;background:var(--flag)}
+.spine.want{opacity:.55}
+.spine.out{rotate:-4deg;transform-origin:bottom left;margin-inline:3px 9px}
+.k-audiobook{background:#ee9148;color:#2b1130}.k-book{background:#c92a18;color:#fff}.k-movie{background:#7a4a9e;color:#fff}.k-tv{background:#8fc1e8;color:#1c2350}.k-music{background:#ffd447;color:#2b1130}.k-game{background:#0f7c74;color:#fff}.k-other{background:#fff;color:#2b1130}
+#shelf{max-height:400px;overflow:hidden}#shelf.all{max-height:none}
+#shelf #blank{padding:0 4px;max-width:34em;height:190px;display:grid;align-content:center;gap:6px}
+#blank b{font:700 19px/1.2 Unbounded,"Arial Black",sans-serif}
+</style>
+<header class="wall"><div class="in">
+  <div class="top">
+  <!-- Mascot: swap this one drawing to change the logo -->
+  <svg id="mascot" role="img" aria-label="A rabbit in front of a moon that is also a record, behind an open book marked with game controls" viewBox="16 0 448 480" style="--moon:#ffb5a8;--night:#2b1130"><g transform="translate(26 -14) scale(0.89)"><circle cx="240" cy="240" r="220" fill="var(--moon)"></circle><g fill="none" stroke="var(--night)" stroke-width="3" opacity="0.35"><circle cx="240" cy="240" r="196"></circle><circle cx="240" cy="240" r="172"></circle><circle cx="240" cy="240" r="148"></circle><circle cx="240" cy="240" r="124"></circle></g><path fill="var(--night)" d="M300 340 C288 390 300 430 330 500 L50 500 C52 410 84 340 134 296 C120 256 132 214 160 190 C128 168 96 134 92 100 C91 80 110 74 126 86 C162 112 188 142 203 174 C188 130 190 84 208 54 C218 38 236 40 242 58 C254 100 251 138 243 172 C290 178 322 210 342 252 C362 268 366 292 352 308 C338 324 320 334 300 340 Z"></path><circle cx="240" cy="240" r="22" fill="var(--moon)"></circle><circle cx="240" cy="240" r="8" fill="var(--night)"></circle></g>
+<path fill="var(--night)" d="M240 356 C190 316 100 306 0 322 L0 480 L480 480 L480 322 C380 306 290 316 240 356 Z"></path>
+<path fill="var(--moon)" d="M232 378 C186 340 108 330 34 342 C24 344 20 350 20 360 L20 436 C20 446 28 450 38 448 C110 438 184 444 232 474 Z"></path>
+<path fill="var(--moon)" d="M248 378 C294 340 372 330 446 342 C456 344 460 350 460 360 L460 436 C460 446 452 450 442 448 C370 438 296 444 248 474 Z"></path>
+<path fill="var(--night)" d="M107 357h22v22h22v22h-22v22h-22v-22h-22v-22h22z"></path><circle cx="340" cy="404" r="15" fill="var(--night)"></circle><circle cx="384" cy="376" r="15" fill="var(--night)"></circle></svg>
+  <div><h1>The Moon Rabbit’s Library</h1><p id="count" role="status">Opening your library…</p>
+  <button class="go" id="scan" disabled>Scan an item</button></div></div>
+  <ul id="shelf" aria-label="Your shelf"></ul>
+  <button id="whole" hidden style="margin-top:14px">See the whole shelf</button>
+</div></header>
+
+<style>
+#note{background:var(--flag);color:#2b1130}#note .in{padding-block:10px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+#note button{border-color:#2b1130}
+.tools{padding-block:20px 8px;display:grid;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border-color:var(--line);padding-inline:14px}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#chips button{font-size:17px}#people button,#plats button{font-size:15px;font-weight:500}
+.row{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}.row>:first-child{grid-column:1/-1}}
+#list{list-style:none;margin:0;padding:0 0 20px}
+#list button{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;justify-content:stretch;text-align:start;font-weight:400}
+#list i{align-self:stretch;border-radius:2px;border:1px solid var(--line)}
+#list b,#list small{display:block;overflow-wrap:anywhere}#list small{color:var(--soft);font-size:14px}
+.tag{font-size:14px;font-weight:600;padding:2px 8px;border-radius:4px;border:1px solid var(--line)}
+.tag.f{background:var(--flag);color:#2b1130}
+footer{padding-block:8px 40px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--soft);font-size:14px}
+</style>
+<div id="note" role="status" hidden><div class="in"><span id="notetext"></span><button id="notebtn">OK</button></div></div>
+<style>
+.lib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end;padding-top:18px}
+.lib label{display:grid;gap:4px;font-weight:600;font-size:14px}.lib select{font-size:16px;font-weight:500}
+@media(max-width:600px){.lib{grid-template-columns:repeat(2,minmax(0,1fr))}.lib button{grid-column:1/-1}}
+</style>
+<main class="in">
+  <div class="lib">
+    <label>Library<select id="lib"></select></label>
+    <label>Adding as<select id="me"></select></label>
+    <button id="manage">Libraries and people</button>
+  </div>
+  <div class="tools">
+    <div class="chips" id="people" role="group" aria-label="Whose items"></div>
+    <div class="chips" id="chips" role="group" aria-label="Collection"></div>
+    <div class="chips" id="plats" role="group" aria-label="Console" hidden></div>
+    <div class="row">
+      <input id="q" type="search" placeholder="Do I own…? Title, author, artist or barcode" aria-label="Search your library">
+      <select id="show" aria-label="Show"><option value="">Everything</option><option value="own">On my shelf</option><option value="out">Lent out</option><option value="want">Want list</option><option value="check">Needs checking</option></select>
+      <select id="sort" aria-label="Sort"><option value="added">Newest first</option><option value="title">Title</option><option value="creator">Author or artist</option><option value="year">Year</option></select>
+    </div>
+  </div>
+  <ul id="list" aria-label="Items"></ul>
+  <div id="more" hidden style="padding-bottom:20px"><button id="morebtn">Show more</button></div>
+  <footer><button id="byhand" disabled>Add by hand</button><button id="import" disabled>Import a list</button><button id="csv" hidden>Export as spreadsheet (CSV)</button><span>Anyone with a library’s link can open it, so keep private details out of notes.</span></footer>
+</main>
+
+<style>
+dialog{width:min(560px,100%);max-width:100%;max-height:94dvh;margin:auto;border:0;border-radius:10px;background:var(--bg);color:var(--ink);padding:20px;overflow:auto}
+dialog::backdrop{background:#12061599}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.dh h2{font-size:21px}
+.stackb{display:grid;gap:10px}
+#cam{position:relative;background:#160818;border-radius:8px;overflow:hidden;aspect-ratio:4/3}
+#cam video{width:100%;height:100%;object-fit:cover;display:block}
+#cam::after{content:"";position:absolute;inset:32% 10%;border:3px solid var(--flag);border-radius:6px}
+.file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.file{position:relative}
+#typed{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.tick{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}.tick input{width:24px;height:24px;min-height:0;flex:none;accent-color:#8a4a92}
+#msg{min-height:1.5em;margin:0;font-weight:500}
+#recent{list-style:none;margin:0;padding:0}#recent li{border-top:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}
+#recent button{margin-top:6px}
+form .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+form label{display:grid;gap:4px;font-weight:600;font-size:14px}form label>*{font-weight:400;font-size:16px}
+.w{grid-column:1/-1}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#emsg{margin:0 0 12px}
+</style>
+<dialog id="scanner" aria-labelledby="sh">
+  <div class="dh"><h2 id="sh">Scan an item</h2><button id="sclose">Done</button></div>
+  <div class="stackb">
+    <label id="onlyl" class="tick"><input type="checkbox" id="only"><span>Just check who has it, don’t add it</span></label>
+    <div id="cam" hidden><video id="video" playsinline muted></video></div>
+    <button class="go" id="live">Scan with the camera</button>
+    <label class="file">Take a photo of the barcode<input type="file" id="photo" accept="image/*" capture="environment"></label>
+    <label class="file go" id="snapl" hidden>Take a photo of the cover<input type="file" id="snap" accept="image/*" capture="environment"></label>
+    <label class="file go" id="stackl" hidden>Photo of a whole shelf or stack<input type="file" id="stack" accept="image/*"></label>
+    <form id="typed"><input id="code" inputmode="numeric" autocomplete="off" placeholder="Or type the number" aria-label="Barcode number"><button>Add</button></form>
+    <p id="msg" role="status"></p>
+    <button id="anyway" hidden>Add it as a separate item</button>
+    <ul id="recent" aria-label="Scanned just now"></ul>
+  </div>
+</dialog>
+
+<dialog id="editor" aria-labelledby="eh">
+  <div class="dh"><h2 id="eh">Item</h2><button id="eclose">Close</button></div>
+  <p id="emsg" role="status"></p>
+  <form id="ef">
+    <div class="g">
+      <label class="w">Title<input id="f_title" required maxlength="300"></label>
+      <label class="w">Author, artist, director or studio<input id="f_creator" maxlength="300"></label>
+      <label>Type<select id="f_type"><option value="book">Book</option><option value="audiobook">Audiobook</option><option value="movie">Movie</option><option value="tv">TV</option><option value="music">Music</option><option value="game">Game</option><option value="other">Other</option></select></label>
+      <label>Format<input id="f_format" list="formats" maxlength="60"></label>
+      <label id="platl">Console<input id="f_platform" list="consoles" maxlength="60"></label>
+      <label>Year<input id="f_year" inputmode="numeric" maxlength="4"></label>
+      <label>Copies<input id="f_copies" type="number" min="1" max="99"></label>
+      <label class="w">Belongs to<select id="f_owner"></select></label>
+      <label>Status<select id="f_status"><option value="own">On my shelf</option><option value="out">Lent out</option><option value="want">Want it</option></select></label>
+      <label>Lent to<input id="f_lent" maxlength="100"></label>
+      <label>Where it lives<input id="f_place" maxlength="100"></label>
+      <label>Barcode<input id="f_code" inputmode="numeric" maxlength="20"></label>
+      <label class="w">Notes<textarea id="f_notes" rows="2" maxlength="2000"></textarea></label>
+    </div>
+    <datalist id="consoles"><option>Nintendo Switch 2<option>Nintendo Switch<option>Wii U<option>Wii<option>GameCube<option>Nintendo 64<option>Super Nintendo<option>NES<option>Nintendo 3DS<option>Nintendo DS<option>Game Boy Advance<option>Game Boy Color<option>Game Boy<option>PlayStation 5<option>PlayStation 4<option>PlayStation 3<option>PlayStation 2<option>PlayStation<option>PS Vita<option>PSP<option>Xbox Series X/S<option>Xbox One<option>Xbox 360<option>Xbox<option>Sega Genesis<option>Sega Saturn<option>Sega Dreamcast<option>Atari 2600<option>PC</datalist>
+    <datalist id="formats"><option>Hardcover<option>Paperback<option>DVD<option>Blu-ray<option>4K Ultra HD<option>VHS<option>CD<option>Vinyl<option>Cassette<option>Graphic novel<option>Audible<option>Audiobook CD<option>Digital</datalist>
+    <div class="acts"><button class="go" id="save">Save</button><button type="button" id="again">Look up again</button>
+    <label class="file" id="coverl" hidden>Fill in from a cover photo<input type="file" id="cover" accept="image/*"></label>
+    <button type="button" id="del">Remove</button></div>
+    <p id="src" style="font-size:14px;overflow-wrap:anywhere"></p>
+  </form>
+</dialog>
+
+<style>
+fieldset{border:1.5px solid var(--line);border-radius:8px;margin:0 0 16px;padding:14px;display:grid;gap:10px}
+fieldset label{display:grid;gap:4px;font-weight:600;font-size:14px}fieldset input{font-size:16px;font-weight:400}
+.mem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#prev{margin:0;font-weight:500}
+</style>
+<dialog id="who" aria-labelledby="wh">
+  <div class="dh"><h2 id="wh">Who are you?</h2><button id="wclose">Close</button></div>
+  <p style="margin-top:0">Items you scan on this device go under your name. You can switch any time.</p>
+  <div class="stackb" id="wholist"></div>
+</dialog>
+
+<dialog id="libs" aria-labelledby="lh">
+  <div class="dh"><h2 id="lh">Libraries and people</h2><button id="lclose">Close</button></div>
+  <p id="lmsg" role="status"></p>
+  <div id="liblist"></div>
+  <button id="newlib">Start another library</button>
+</dialog>
+
+<style>
+#srows{list-style:none;margin:0;padding:0}
+#srows li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;border-top:1px solid var(--line);padding:12px 0}
+#srows input[type=checkbox]{width:24px;height:24px;min-height:0;margin-top:10px;accent-color:#8a4a92}
+#srows small{display:block;color:var(--soft);font-size:14px;margin-top:4px;overflow-wrap:anywhere}
+#srows .f{background:var(--flag);color:#2b1130;padding:2px 8px;border-radius:4px;display:inline-block}
+.stick{position:sticky;bottom:-20px;background:var(--bg);padding:12px 0 20px}
+</style>
+<dialog id="shelfd" aria-labelledby="sfh">
+  <div class="dh"><h2 id="sfh">On this shelf</h2><button id="sfclose">Close</button></div>
+  <p id="smsg" role="status" style="margin:0 0 12px"></p>
+  <ul id="srows"></ul>
+  <div class="stick" id="sfoot"><button class="go" id="sgo" style="width:100%">Add</button></div>
+</dialog>
+
+<dialog id="importer" aria-labelledby="ih">
+  <div class="dh"><h2 id="ih">Import a list</h2><button id="iclose">Close</button></div>
+  <div class="stackb">
+    <p style="margin:0">Choose a spreadsheet saved as CSV, or paste a list with one title per line. Anything already under your name is skipped, so you can import the same list again later.</p>
+    <label class="file">Choose a CSV or text file<input type="file" id="ifile" accept=".csv,.txt,.tsv,text/csv,text/plain"></label>
+    <textarea id="itext" rows="5" placeholder="Title, Author" aria-label="Or paste a list"></textarea>
+    <label style="display:grid;gap:4px;font-weight:600;font-size:14px">These are<select id="itype" style="font-size:16px;font-weight:400"><option value="audiobook">Audiobooks</option><option value="book">Books</option><option value="movie">Movies</option><option value="tv">TV</option><option value="music">Albums</option><option value="game">Video games</option></select></label>
+    <p id="prev" role="status"></p>
+    <button class="go" id="igo" disabled>Import</button>
+  </div>
+</dialog>
+
+<script src="vendor/zxing.min.js" defer></script>
+<script src="config.js"></script>
+<script src="backend.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const TYPES={music:'Albums',game:'Video games',movie:'Movies',book:'Books',audiobook:'Audiobooks',tv:'TV',other:'Other'};
+const TABS=['music','game','movie','book','audiobook']; // always shown; TV and Other appear once they hold something
+const FIELDS=['title','creator','type','format','platform','year','copies','status','lent','place','code','notes','owner'];
+let platform='',db=null,sample=null,limits=null,downloads=null,items=[],ready=false,kind='',page=200;
+let editing=null,stream=null,timer=0,last='',lastAt=0,recent=[];
+
+/* ---------- small helpers ---------- */
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const str=(v,n=300)=>v==null?'':String(v).trim().slice(0,n);
+const kindOf=t=>TYPES[t]?t:'other';
+// One spelling per console, so "PS5" and "Playstation 5" share a filter
+const CONSOLES=[...$('consoles').options].map(o=>o.value),key=t=>str(t,60).toLowerCase().replace(/[^a-z0-9]/g,'');
+const ALIAS={ps:'PlayStation',psx:'PlayStation',ps1:'PlayStation',psone:'PlayStation',playstation1:'PlayStation',switch:'Nintendo Switch',switch2:'Nintendo Switch 2',nes:'NES',nintendoentertainmentsystem:'NES',snes:'Super Nintendo',supernintendoentertainmentsystem:'Super Nintendo',supernes:'Super Nintendo',n64:'Nintendo 64',gamecube:'GameCube',nintendogamecube:'GameCube',nintendowii:'Wii',nintendowiiu:'Wii U',ds:'Nintendo DS',nds:'Nintendo DS','3ds':'Nintendo 3DS',gba:'Game Boy Advance',nintendogameboyadvance:'Game Boy Advance',gbc:'Game Boy Color',nintendogameboycolor:'Game Boy Color',nintendogameboy:'Game Boy',psp:'PSP',playstationportable:'PSP',vita:'PS Vita',playstationvita:'PS Vita',xboxseriesx:'Xbox Series X/S',xboxseries:'Xbox Series X/S',xboxseriess:'Xbox Series X/S',xboxseriesxs:'Xbox Series X/S',genesis:'Sega Genesis',megadrive:'Sega Genesis',segamegadrive:'Sega Genesis',dreamcast:'Sega Dreamcast',saturn:'Sega Saturn',windows:'PC',pcwindows:'PC',windowspc:'PC'};
+const consoleOf=t=>{const k=key(t).replace(/^(sony|microsoft)/,''),m=k.match(/^ps([2-5])$/);return m?'PlayStation '+m[1]:ALIAS[k]||CONSOLES.find(c=>key(c)===k)||str(t,60)};
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const name=i=>str(i.title)||(i.state==='pending'?'Looking up '+i.code:'Unknown '+i.code);
+let noteAct=null;
+function note(t,label='OK',act=null){$('notetext').textContent=t;$('notebtn').textContent=label;noteAct=act;$('note').hidden=!t}
+$('notebtn').onclick=()=>{const a=noteAct;note('');a&&a()};
+const fail=e=>note(e&&e.code==='quota_exceeded'?'Your library is full, so that did not save. Remove some items first.':'That did not save. Check your connection and try again.');
+
+/* ---------- libraries and people ---------- */
+// libraries/<id>: {name, members:[{id,name}]}. Each item carries lib and who, both ids, so renaming is safe.
+let libs=[],lib='',person='',me='',canWrite=true;
+const remember=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},recall=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
+lib=recall('lib');me=recall('me');
+const members=l=>Array.isArray(l?.members)?l.members:[];
+const libOf=i=>libs.find(l=>l.id===i.lib)||libs[0];
+const whoOf=i=>members(libOf(i)).find(m=>m.id===i.who);
+const owner=i=>(libOf(i)?.id||'')+'/'+(whoOf(i)?.id||'');
+const mine=()=>{const [l,w]=me.split('/'),x=libs.find(x=>x.id===l),m=members(x).find(m=>m.id===w);return m&&!x.readOnly?{lib:l,who:w,name:m.name,libName:x.name}:null};
+const scope=()=>items.filter(i=>(!lib||libOf(i)?.id===lib)&&(!person||owner(i)===person));
+function fillOwners(sel,blank){
+  const v=sel.value;sel.replaceChildren();
+  if(blank){const o=el('option','',blank);o.value='';sel.append(o)}
+  libs.filter(l=>!l.readOnly).forEach(l=>{const g=el('optgroup');g.label=str(l.name);members(l).forEach(m=>{const o=el('option','',str(m.name));o.value=l.id+'/'+m.id;g.append(o)});sel.append(g)});
+  sel.value=v;
+}
+function drawLibs(){
+  document.body.classList.toggle('fresh',ready&&!libs.length);
+  const was=canWrite;canWrite=!libs.length||libs.some(l=>!l.readOnly);
+  $('byhand').hidden=$('import').hidden=$('me').closest('label').hidden=!canWrite||!libs.length;$('scan').textContent=canWrite?'Scan an item':'Check an item';
+  if(!canWrite)$('only').checked=true;else if(!was)$('only').checked=false;
+  if(lib&&!libs.some(l=>l.id===lib))lib='';
+  if(!lib&&libs.length===1)lib=libs[0].id;
+  $('lib').replaceChildren(...[...(libs.length>1?[{id:'',name:'All libraries'}]:[]),...libs].map(l=>{const o=el('option','',str(l.name));o.value=l.id;return o}));
+  $('lib').value=lib;if(ready)moon.show(lib);
+  fillOwners($('me'),'Choose…');$('me').value=mine()?me:'';
+  const v=$('f_owner').value;fillOwners($('f_owner'));$('f_owner').value=v;
+}
+function setMe(v){me=v;remember('me',v);drawLibs()}
+$('lib').onchange=()=>{lib=$('lib').value;person='';page=200;remember('lib',lib);render()};
+$('me').onchange=()=>setMe($('me').value);
+// Runs go once we know who is adding
+function asMe(go){
+  if(mine()||!canWrite)return go();
+  if(!libs.length)return openLibs();
+  $('wholist').replaceChildren(...libs.flatMap(l=>members(l).map(m=>{const b=el('button','',str(m.name)+(libs.length>1?' ('+str(l.name)+')':''));b.onclick=()=>{setMe(l.id+'/'+m.id);$('who').close();go()};return b})));
+  $('who').showModal();
+}
+$('wclose').onclick=()=>$('who').close();
+const newId=moon.newId;
+async function share(url,text,b){
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({title:'The Moon Rabbit’s Library',text,url});return}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);const t=b.textContent;b.textContent='Link copied';setTimeout(()=>b.textContent=t,2000)}catch{$('lmsg').textContent=url}
+}
+// Two taps for anything that is hard to undo
+function twice(b,again,go){const t=b.textContent;let on=0;b.type='button';b.onclick=()=>{if(Date.now()-on<5000){on=0;b.textContent=t;return go()}on=Date.now();b.textContent=again;setTimeout(()=>{if(on)b.textContent=t},5000)}}
+function links(l){
+  const w=el('div','stackb'),btn=(t,f)=>{const b=el('button','',t);b.type='button';if(f)b.onclick=()=>f(b);w.append(b);return b};
+  if(!l.readOnly){
+    btn('Save my link',b=>share(moon.editLink(l.id),'My link to '+l.name+'. Keep it safe.',b)).classList.add('go');
+    btn('Invite someone to add items',b=>share(moon.editLink(l.id),'Join '+l.name+' and add your books and games.',b));
+    btn('Invite someone to look only',b=>share(moon.viewLink(l.id),'See what is in '+l.name+' before you buy.',b));
+    twice(btn('Replace all links'),'Tap again: old links stop working',async()=>{try{await moon.replaceLinks(l.id);openLibs();$('lmsg').textContent='Done. Old links no longer work. Send the new ones to everyone who should have access, and save your own.'}catch{$('lmsg').textContent='That did not work. Try again.'}});
+  }else w.append(el('p','','You can look at this library but not change it.'));
+  twice(btn('Take off this device'),l.readOnly?'Tap again to take it off':'Tap again: you need the link to get back in',()=>{moon.forget(l.id);openLibs()});
+  return w;
+}
+function libForm(l){
+  if(l.readOnly){const fs=el('fieldset');fs.append(el('b','',str(l.name)),links(l));return fs}
+  const f=el('form'),fs=el('fieldset'),nl=el('label','','Library name'),n=el('input'),box=el('div','stackb'),acts=el('div','acts');
+  n.required=true;n.maxLength=60;n.value=str(l.name);n.placeholder='Rowe’s library';nl.append(n);
+  const row=m=>{const d=el('div','mem'),i=el('input'),x=el('button','','Remove');i.value=str(m.name);i.maxLength=40;i.required=true;i.placeholder='Name';i.dataset.id=m.id;i.setAttribute('aria-label','Person');x.type='button';
+    x.onclick=()=>{const c=items.filter(t=>owner(t)===l.id+'/'+m.id).length;if(c){$('lmsg').textContent=str(m.name)+' still has '+c+' item'+(c>1?'s':'')+'. Move or remove those first.';return}d.remove()};d.append(i,x);return d};
+  box.append(...members(l).map(row));
+  const more=el('button','','Add a person'),ok=el('button','go','Save');more.type='button';more.onclick=()=>{const d=row({id:newId(),name:''});box.append(d);d.firstChild.focus()};
+  acts.style.marginTop=0;acts.append(more,ok);fs.append(nl,el('div','','People'),box,acts);if(!l.isNew)fs.append(el('div','','Links'),links(l));f.append(fs);
+  if(!l.isNew&&!items.some(i=>libOf(i)?.id===l.id)){const d=el('button','','Delete library');twice(d,'Tap again to delete',async()=>{try{await db.collection('libraries').doc(l.id).delete();openLibs()}catch(e){$('lmsg').textContent='That did not save. Try again.'}});acts.append(d)}
+  f.onsubmit=async e=>{e.preventDefault();const ms=[...box.querySelectorAll('input')].map(i=>({id:i.dataset.id,name:i.value.trim()})).filter(m=>m.name);
+    if(!ms.length){$('lmsg').textContent='Add at least one person.';return}
+    ok.disabled=true;try{await db.collection('libraries').doc(l.id).set({name:n.value.trim(),members:ms,created:l.created||new Date().toISOString()});const fresh=l.isNew;l.isNew=false;if(fresh){lib=l.id;remember('lib',lib);if(!mine()&&ms.length===1)setMe(l.id+'/'+ms[0].id);openLibs();$('lmsg').textContent='Your library is ready. Save your link now: it is the only way back in from another device, or if this browser is cleared.'}else $('lmsg').textContent='Saved '+n.value.trim()+'.'}catch(e){$('lmsg').textContent='That did not save. Check your connection and try again.'}ok.disabled=false};
+  return f;
+}
+const blankLib=()=>libForm({id:newId(),name:'',members:[{id:newId(),name:''}],isNew:true});
+function openLibs(){$('lmsg').textContent=libs.length?'':'Name your first library and add the people in it.';$('liblist').replaceChildren(...(libs.length?libs.map(l=>libForm({...l})):[blankLib()]));$('newlib').hidden=!libs.length;if(!$('libs').open)$('libs').showModal()}
+$('manage').onclick=openLibs;$('lclose').onclick=()=>$('libs').close();
+$('newlib').onclick=()=>{const f=blankLib();$('liblist').append(f);f.scrollIntoView();f.querySelector('input').focus()};
+
+/* ---------- barcodes ---------- */
+// Returns a clean UPC (12 digits) or EAN/ISBN-13 (13 digits), or '' if the check digit is wrong.
+function clean(raw){
+  let c=String(raw).toUpperCase().replace(/[^0-9X]/g,'');
+  if(c.length===10){
+    let s=0;for(let i=0;i<10;i++)s+=(c[i]==='X'?10:+c[i])*(10-i);
+    if(s%11)return '';
+    c='978'+c.slice(0,9);c+=check(c);
+  }
+  if(!/^\d{12,13}$/.test(c)||check(c.slice(0,-1))!==+c.slice(-1))return '';
+  return c.length===13&&c[0]==='0'?c.slice(1):c;
+}
+function check(b){let s=0;for(let i=b.length-1,w=3;i>=0;i--,w=4-w)s+=+b[i]*w;return (10-s%10)%10}
+
+let reader=null;
+function decode(canvas){
+  const Z=window.ZXing;if(!Z)return '';
+  if(!reader){reader=new Z.MultiFormatReader();reader.setHints(new Map([[Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.UPC_A]],[Z.DecodeHintType.TRY_HARDER,true]]))}
+  for(const B of [Z.HybridBinarizer,Z.GlobalHistogramBinarizer])try{
+    const r=clean(reader.decodeWithState(new Z.BinaryBitmap(new B(new Z.HTMLCanvasElementLuminanceSource(canvas)))).getText());
+    if(r)return r;
+  }catch{}
+  return '';
+}
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+function draw(src,w,h,max,turn){
+  const k=Math.min(1,max/Math.max(w,h)),a=Math.round(w*k),b=Math.round(h*k);
+  cv.width=turn?b:a;cv.height=turn?a:b;
+  if(turn){cx.translate(b,0);cx.rotate(Math.PI/2)}
+  cx.drawImage(src,0,0,a,b);cx.setTransform(1,0,0,1,0,0);
+}
+async function loadImage(file){
+  const u=URL.createObjectURL(file),i=new Image();
+  try{i.src=u;await i.decode();return i}finally{setTimeout(()=>URL.revokeObjectURL(u),5000)}
+}
+$('photo').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  say('Reading the photo…');await new Promise(r=>setTimeout(r,30));
+  let c='';
+  try{const i=await loadImage(f);
+    outer:for(const m of [1400,900,2200,600])for(const t of [0,1]){draw(i,i.naturalWidth,i.naturalHeight,m,t);if(c=decode(cv))break outer}
+  }catch{say('That photo could not be opened. Try taking it again.');return}
+  c?add(c):say(window.ZXing?'No barcode found. Fill the frame with the barcode, keep it flat and in focus, or type the number.':'The scanner has not loaded yet. Try again in a moment, or type the number.');
+};
+$('live').onclick=async()=>{
+  if(stream)return stop();
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}}});
+    $('video').srcObject=stream;$('cam').hidden=false;await $('video').play();
+    $('live').textContent='Stop camera';say('Hold a barcode inside the box.');tick();
+  }catch(e){stop();$('live').hidden=true;say(e&&e.name==='NotFoundError'?'No camera found on this device.':'Live camera is not available here. The photo button works the same way.')}
+};
+let seen='';
+function tick(){
+  if(!stream)return;
+  const v=$('video');
+  if(v.videoWidth){
+    draw(v,v.videoWidth,v.videoHeight,900,0);
+    const c=decode(cv);
+    // Two matching reads in a row, and not the item just added
+    if(c&&c===seen&&(c!==last||Date.now()-lastAt>5000)){add(c);seen=''}else seen=c;
+    if(c&&c===last)lastAt=Date.now();
+  }
+  timer=setTimeout(tick,150);
+}
+function stop(){clearTimeout(timer);stream&&stream.getTracks().forEach(t=>t.stop());stream=null;$('cam').hidden=true;$('live').textContent='Scan with the camera'}
+$('typed').onsubmit=e=>{e.preventDefault();const c=clean($('code').value);if(!c)return say('That number has a digit wrong or missing. Check it against the barcode.');$('code').value='';add(c)};
+const say=t=>{$('msg').textContent=t;$('anyway').hidden=true};
+
+/* ---------- adding and looking up ---------- */
+const col=()=>db.collection('items');
+const BOOKISH=['book','audiobook'];
+const rank=i=>owner(i)===me?0:libOf(i)?.id===mine()?.lib?1:2;
+const wantedByOther=i=>i.status==='want'&&owner(i)!==me;
+const ranked=l=>l.sort((a,b)=>rank(a)-rank(b));
+const byCode=code=>ranked(items.filter(i=>i.code===code));
+// Same title in any format; a book also matches its audiobook
+const byTitle=d=>ranked(items.filter(i=>i.state!=='pending'&&plain(i.title)&&plain(i.title)===plain(d.title)&&(kindOf(i.type)===d.type||BOOKISH.includes(d.type)&&BOOKISH.includes(i.type))));
+const what=i=>name(i)+(i.type==='audiobook'?' (audiobook)':i.platform||i.format?' ('+(i.platform||i.format)+')':'');
+function has(i){
+  const w=whoOf(i),you=owner(i)===me&&w,far=mine()&&libOf(i)?.id!==mine().lib?' in '+str(libOf(i)?.name):'';
+  return (you?(i.status==='want'?'On your want list':'You already have'):w?str(w.name)+far+(i.status==='want'?' wants':i.status==='out'?' owns (lent out)':' already has'):'Already in '+str(libOf(i)?.name))+(you&&i.status==='want'?': ':' ')+what(i);
+}
+const list=l=>l.slice(0,3).map(has).join('. ')+(l.length>3?', and '+(l.length-3)+' more':'')+'.';
+function offer(label,go){if(!canWrite)return;$('anyway').textContent=label;$('anyway').hidden=false;$('anyway').onclick=()=>asMe(go)}
+const make=d=>({code:'',title:'',creator:'',type:'other',format:'',platform:'',year:'',copies:1,status:'own',lent:'',place:'',notes:'',state:'ok',source:'',added:new Date().toISOString(),...d,lib:mine()?.lib||'',who:mine()?.who||''});
+let checking=0;
+async function checkCode(code){
+  const h=byCode(code),n=++checking;if(h.length){say(list(h));return track(h[0].id)}
+  if(!sample){say('Nobody has this exact barcode. Search the title to be sure, in case it is a different edition.');return}
+  say('Nobody has this exact barcode. Looking up the title to be sure…');
+  let r;try{r=await sample.lookup(code)}catch{}
+  if(n!==checking)return;
+  if(!r||!r.found||!str(r.title))return say('Nobody has this exact barcode, and its title could not be found. Search the title to be sure.');
+  checkTitle({...tidy(r),code},r.confidence==='high'?'ok':'check');
+}
+function checkTitle(d,state){
+  const h=byTitle(d);tell(h.length?list(h)+(d.format?' This one is '+d.format+'.':''):'Nobody has '+d.title+'.');if(h.length)track(h[0].id);
+  offer(mine()?'Add it for '+mine().name:'Add it',()=>put(make({...d,state})));
+}
+async function put(it){
+  const ref=col().doc();
+  try{await ref.set(it);track(ref.id);tell('Added '+it.title+(mine()?' for '+mine().name:'')+(covers.length?'. '+covers.length+' more to read.':'.'))}catch(e){tell('That did not save. Try again.');fail(e)}
+}
+async function add(code,force){
+  last=code;lastAt=Date.now();navigator.vibrate&&navigator.vibrate(40);
+  if($('only').checked)return checkCode(code);
+  const h=byCode(code).filter(i=>!wantedByOther(i));
+  if(h.length&&!force){say(list(h));track(h[0].id);if(owner(h[0])!==me)offer('Add one for '+mine().name,()=>add(code,true));return}
+  const ref=col().doc(),known=h.find(i=>i.state==='ok'&&i.title),it=make(known?{code,...Object.fromEntries(['title','creator','type','format','platform','year','source'].map(k=>[k,known[k]||'']))}:{code,type:/^97[89]/.test(code)?'book':'other',state:'pending'});
+  say(known?'Added '+known.title+' for '+mine().name+'.':'Got '+code+'. Scan the next one whenever you like.');
+  items.unshift({id:ref.id,...it});track(ref.id);render();
+  try{await ref.set(it);if(!known)lookup(ref.id,code)}catch(e){items=items.filter(i=>i.id!==ref.id);render();say('That did not save. Try again.');fail(e)}
+}
+function track(id){recent=[id,...recent.filter(r=>r!==id)].slice(0,6);drawRecent()}
+
+// Covers: identify from the photo, then add. Several can wait in line.
+const COVER='This photo shows the cover, case, disc, cartridge or spine of a book, audiobook, movie, TV set, album or video game. Identify it from what is printed on it. Read the format or console from its logo or banner. Leave a field empty if you cannot tell. Use "high" confidence only if the title is clearly readable. If you cannot identify it, reply {"found":false}. Leave source empty. Reply with only this JSON: ';
+const plain=t=>str(t).toLowerCase().replace(/^(the|an?) /,'').replace(/[^\p{L}\p{N}]/gu,'');
+const near=(a,b)=>!plain(a)||!plain(b)||plain(a)===plain(b);
+const tell=t=>$('scanner').open?say(t):note(t);
+async function shrink(f){const i=await loadImage(f);draw(i,i.naturalWidth,i.naturalHeight,1400,0);return new Promise(r=>cv.toBlob(r,'image/jpeg',.85))}
+const covers=[];let reading=false;
+$('snap').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;stop();
+  let blob;try{blob=await shrink(f)}catch{}
+  if(!blob)return say('That photo could not be opened. Try taking it again.');
+  covers.push(blob);say('Reading the cover. You can take the next one now.');if(reading)return;
+  reading=true;
+  while(covers.length){
+    try{
+      const r=await sample.json(COVER+SHAPE,{images:covers[0]});covers.shift();
+      if(!r||!r.found||!str(r.title)){tell('Could not identify that cover. Try a straighter, brighter photo, or scan its barcode.');continue}
+      await addCover(tidy(r),r.confidence==='high'?'ok':'check');
+    }catch(e){
+      covers.shift();
+      if(['rate_limited','not_granted','sampling_disabled','session_expired','images_unavailable'].includes(e&&e.code)){const n=covers.splice(0).length+1;tell((e.code==='rate_limited'?'You reached a usage limit':'Cover reading is not available right now')+', so '+(n>1?n+' covers were':'that cover was')+' not added. Try again later, or add by hand.')}
+      else tell('That cover did not go through. Try the photo again.');
+    }
+  }
+  reading=false;
+};
+async function addCover(d,state){
+  if($('only').checked)return checkTitle(d,state);
+  const h=byTitle(d).filter(i=>!wantedByOther(i)&&kindOf(i.type)===d.type&&near(i.format,d.format)&&near(consoleOf(i.platform),d.platform));
+  if(h.length){tell(list(h));track(h[0].id);offer(owner(h[0])===me?'Add it as a separate item':'Add one for '+mine().name,()=>put(make({...d,state})));return}
+  const also=byTitle(d).filter(i=>i.status!=='want');
+  await put(make({...d,state}));
+  if(also.length)tell('Added '+d.title+'. Heads up: '+list(also));
+}
+
+const queue=[];let busy=false;
+function lookup(id,code){if(!queue.some(q=>q.id===id))queue.push({id,code});pump()}
+async function pump(){
+  if(busy)return;busy=true;
+  while(queue.length){
+    const {id,code}=queue.shift();
+    let patch;
+    try{
+      if(!sample)throw {code:'no_search'};
+      const r=await sample.lookup(code);
+      if(r?.busy)note('The free product lookup is busy or has reached its daily limit. Your scan is saved, so you can fill in the title or look it up again tomorrow.');
+      patch=r&&r.found&&str(r.title)?{...tidy(r),state:r.confidence==='high'?'ok':'check',source:/^https?:\/\//.test(r.source)?str(r.source,600):''}:{state:'missing'};
+    }catch(e){
+      patch={state:'missing'};
+      if(['rate_limited','not_granted','sampling_disabled','session_expired','no_search','web_search_unavailable'].includes(e.code)){
+        const n=queue.splice(0);
+        for(const q of [{id},...n])await save(q.id,patch);
+        note(e.code==='rate_limited'?'Lookups are paused because you reached a usage limit. Your scans are saved. Open one later and tap Look up again.':'Automatic lookup is not available here. Your scans are saved, so you can fill in the titles yourself.');
+        break;
+      }
+    }
+    await save(id,patch);
+    if(patch.title){const also=byTitle(patch).filter(i=>i.id!==id&&i.status!=='want');if(also.length)tell('Added '+patch.title+'. Heads up: '+list(also))}
+  }
+  busy=false;
+}
+async function save(id,patch){
+  const now=items.find(i=>i.id===id);if(!now||(now.state!=='pending'&&patch.state))return; // removed or edited meanwhile
+  try{await col().doc(id).update(patch)}catch(e){fail(e)}
+}
+const tidy=r=>({title:str(r.title),creator:str(r.creator),type:kindOf(r.type),format:str(r.format,60),platform:kindOf(r.type)==='game'?consoleOf(r.platform):'',year:/^\d{4}$/.test(String(r.year))?String(r.year):''});
+const SHAPE='{"found":true,"title":"","creator":"author, artist, director or studio","type":"book|audiobook|movie|tv|music|game|other","format":"such as Paperback, DVD, Blu-ray, 4K Ultra HD, CD, Vinyl","platform":"for a video game only: its console, such as Nintendo Switch or PlayStation 4","year":"release year of this edition","confidence":"high|low","source":"https://page that shows this number"}';
+
+/* ---------- drawing ---------- */
+function visible(){
+  const q=$('q').value.trim().toLowerCase(),s=$('show').value,o=$('sort').value;
+  return scope().filter(i=>(!kind||kindOf(i.type)===kind)&&(kind!=='game'||!platform||(consoleOf(i.platform)||'?')===platform)&&(!s||(s==='check'?i.state!=='ok':i.status===s))&&(!q||[i.title,i.creator,i.platform,i.format,i.code,i.place,i.lent,i.notes].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>o==='added'?str(b.added).localeCompare(str(a.added)):o==='year'?str(b.year).localeCompare(str(a.year)):(str(a[o])||'\uffff').replace(/^(the|an?) /i,'').localeCompare((str(b[o])||'\uffff').replace(/^(the|an?) /i,'')));
+}
+function render(){
+  drawLibs();const sc=scope(),all=visible(),v=all.slice(0,page),own=sc.filter(i=>i.status!=='want'),out=sc.filter(i=>i.status==='out').length;
+  if(ready)$('count').textContent=!libs.length?'':own.reduce((n,i)=>n+(+i.copies||1),0)+' owned'+(out?', '+out+' lent out':'')+(sc.length-own.length?', '+(sc.length-own.length)+' wanted':'');
+  $('shelf').replaceChildren(...v.map(i=>{
+    const li=el('li'),b=el('button','spine k-'+kindOf(i.type)+(i.state!=='ok'?' flag':'')+(i.status==='want'?' want':i.status==='out'?' out':'')),h=hash(i.id);
+    b.style.cssText=`height:${142+h%5*10}px;width:${30+(h>>4)%4*5}px`;
+    b.append(el('span','',name(i)));b.setAttribute('aria-label',name(i)+', '+kindOf(i.type));b.onclick=()=>edit(i);li.append(b);return li}));
+  if(!v.length&&ready){const li=el('li');li.id='blank';if(!libs.length){const a=el('div','acts'),b=el('button','go','Start your library'),o=el('form'),i=el('input');b.onclick=openLibs;i.placeholder='Have a link? Paste it here';i.setAttribute('aria-label','Library link');i.onchange=()=>{if(!moon.openLink(i.value))note('That does not look like a library link.')};o.onsubmit=e=>{e.preventDefault();i.blur()};o.append(i);a.style.marginTop='6px';a.append(b,o);li.append(el('b','','Know what you own'),el('span','','Scan your books and games, share the shelf with family, and stop buying doubles. No account needed.'),a);$('shelf').append(li)}else li.append(el('b','',sc.length?'Nothing here matches':'Your shelf is empty'),el('span','',sc.length?'So you probably don’t own it. Try a shorter search to be sure.':'Tap Scan an item and start with whatever is closest to you.'));$('shelf').append(li)}
+  $('more').hidden=all.length<=page;
+  $('whole').hidden=!$('shelf').classList.contains('all')&&$('shelf').scrollHeight<=410;
+  $('list').replaceChildren(...v.map(i=>{
+    const li=el('li'),b=el('button'),d=el('span');
+    d.append(el('b','',name(i)+(i.copies>1?' × '+i.copies:'')),el('small','',[(lib&&person)||!whoOf(i)?'':whoOf(i).name+(lib?'':' in '+libOf(i).name),i.creator,i.platform,i.format,i.year,i.place].filter(Boolean).join(', ')||i.code));
+    const t=i.status==='out'?'Lent'+(i.lent?' to '+i.lent:''):i.status==='want'?'Want':i.state==='pending'?'Looking up':i.state==='check'?'Check this':i.state==='missing'?'Needs a title':'';
+    b.append(el('i','k-'+kindOf(i.type)),d,t?el('span','tag'+(i.state!=='ok'?' f':''),t):el('span'));b.onclick=()=>edit(i);li.append(b);return li}));
+  const chip=(t,n,on,go)=>{const b=el('button','',t+' '+n);b.setAttribute('aria-pressed',on);b.onclick=()=>{go();page=200;render()};return b};
+  const inLib=items.filter(i=>!lib||libOf(i)?.id===lib),ppl=libs.filter(l=>!lib||l.id===lib).flatMap(l=>members(l).map(m=>[l.id+'/'+m.id,str(m.name)]));
+  $('people').hidden=!ppl.length;
+  $('people').replaceChildren(chip('Everyone',inLib.length,!person,()=>person=''),...ppl.map(([k,n])=>chip(n,inLib.filter(i=>owner(i)===k).length,k===person,()=>person=k)));
+  const num=k=>sc.filter(i=>kindOf(i.type)===k).length;
+  $('chips').replaceChildren(chip('All',sc.length,!kind,()=>kind=''),...Object.keys(TYPES).filter(k=>TABS.includes(k)||num(k)||k===kind).map(k=>chip(TYPES[k],num(k),k===kind,()=>{kind=k;platform=''})));
+  const by={};sc.forEach(i=>{if(kindOf(i.type)==='game'){const c=consoleOf(i.platform)||'?';by[c]=(by[c]||0)+1}});
+  if(platform&&!by[platform])by[platform]=0;
+  $('plats').hidden=kind!=='game'||!Object.keys(by).length;
+  $('plats').replaceChildren(chip('All consoles',num('game'),!platform,()=>platform=''),...Object.keys(by).sort((a,b)=>(a==='?')-(b==='?')||a.localeCompare(b)).map(c=>chip(c==='?'?'No console set':c,by[c],c===platform,()=>platform=c)));
+  drawRecent();
+}
+function drawRecent(){
+  $('recent').replaceChildren(...recent.map(id=>items.find(i=>i.id===id)).filter(Boolean).map(i=>{
+    const li=el('li','',name(i)+(whoOf(i)&&owner(i)!==me?', '+whoOf(i).name:'')+(i.state==='ok'&&i.format?' ('+i.format+')':i.state==='missing'?', not found':i.state==='check'?', worth checking':''));
+    if(i.id===recent[0]&&i.state!=='pending'&&owner(i)===me&&canWrite&&!$('only').checked){const b=el('button','','Add another copy');b.onclick=async()=>{b.disabled=true;try{await col().doc(i.id).update({copies:(+i.copies||1)+1,status:i.status==='want'?'own':i.status});say('Added another copy.')}catch(e){fail(e)}};
+      if(i.status==='want')b.textContent='I have it now';
+      if(i.status==='want')b.onclick=async()=>{b.disabled=true;try{await col().doc(i.id).update({status:'own'});say('Moved to your shelf.')}catch(e){fail(e)}};
+      li.append(el('br'),b)}
+    return li}));
+}
+$('q').oninput=$('show').onchange=()=>{page=200;render()};
+$('sort').onchange=()=>{try{localStorage.setItem('sort',$('sort').value)}catch{}render()};
+$('whole').onclick=()=>{$('whole').textContent=$('shelf').classList.toggle('all')?'Show less':'See the whole shelf';render()};
+$('morebtn').onclick=()=>{page+=200;render()};
+try{$('sort').value=localStorage.getItem('sort')||'added'}catch{}
+
+/* ---------- editing ---------- */
+function edit(i,draft){
+  editing=i?i.id:'';
+  const d={type:kind||'book',owner:i?owner(i):me,platform:i?'':platform==='?'?'':platform,copies:1,status:'own',...i,...draft};
+  FIELDS.forEach(f=>$('f_'+f).value=d[f]??'');
+  $('f_type').onchange();const ro=i&&libOf(i)?.readOnly;$('save').hidden=!canWrite||ro;
+  $('eh').textContent=i?'Edit item':'Add by hand';
+  $('emsg').textContent=!i?'':i.state==='check'?'This came from a shop listing. Tidy it up if needed, then save, and the site will remember this barcode.':i.state==='missing'?'No match for this barcode. Fill it in once and the site will remember it.':'';
+  $('again').hidden=!i||!i.code||!canWrite||ro;$('del').hidden=!i||!canWrite||ro;$('coverl').hidden=!limits?.images||!canWrite;
+  $('src').replaceChildren();
+  if(i&&/^https?:\/\//.test(i.source)){const a=el('a','','See where this match came from');a.href=i.source;a.target='_blank';a.rel='noopener';a.style.color='inherit';$('src').append(a)}
+  if(!$('editor').open)$('editor').showModal();
+}
+$('f_type').onchange=()=>$('platl').hidden=$('f_type').value!=='game';
+fillOwners($('f_owner'));
+const values=()=>Object.fromEntries(FIELDS.map(f=>[f,$('f_'+f).value.trim()]));
+$('ef').onsubmit=async e=>{
+  e.preventDefault();const {owner:own,...v}=values();[v.lib,v.who]=own.split('/');v.who=v.who||'';v.copies=Math.max(1,parseInt(v.copies)||1);v.state='ok';
+  if(v.status!=='out')v.lent='';
+  v.platform=v.type==='game'?consoleOf(v.platform):'';
+  if(v.code){const c=clean(v.code);if(!c){$('emsg').textContent='That barcode has a digit wrong or missing.';$('f_code').focus();return}v.code=c}
+  $('save').disabled=true;
+  try{editing?await col().doc(editing).update(v):await col().doc().set({...v,source:'',added:new Date().toISOString()});$('editor').close();moon.learn(v)}
+  catch{$('emsg').textContent='That did not save. Check your connection and try again.'}
+  $('save').disabled=false;
+};
+$('again').onclick=async()=>{const i=items.find(x=>x.id===editing);if(!i)return;$('editor').close();try{await col().doc(i.id).update({state:'pending'});i.state='pending';lookup(i.id,i.code)}catch(e){fail(e)}};
+$('del').onclick=async()=>{
+  const i=items.find(x=>x.id===editing);if(!i)return;$('editor').close();const {id,...body}=i;
+  try{await col().doc(id).delete();note('Removed '+name(i)+'.','Undo',()=>col().doc(id).set(body).catch(fail))}catch(e){fail(e)}
+};
+$('cover').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;const was=editing;
+  $('emsg').textContent='Reading the cover…';
+  try{
+    const blob=await shrink(f);
+    const r=await sample.json(COVER+SHAPE,{images:blob});
+    if(editing!==was||!$('editor').open)return;
+    if(!r||!r.found)throw 0;
+    Object.entries(tidy(r)).forEach(([k,v])=>{if(v)$('f_'+k).value=v});$('f_type').onchange();
+    $('emsg').textContent='Filled in from the photo. Check it, then save.';
+  }catch(e){$('emsg').textContent=e&&e.code==='rate_limited'?'You reached a usage limit. Try again later.':'Could not identify that cover. Try a straighter, brighter photo.'}
+};
+$('byhand').onclick=()=>asMe(()=>edit(null));
+$('eclose').onclick=()=>$('editor').close();
+$('scan').onclick=()=>asMe(()=>{recent=[];last='';say('');drawRecent();$('onlyl').hidden=!canWrite;$('scanner').showModal()});
+$('only').onchange=()=>{say('');checking++;drawRecent()};
+$('sclose').onclick=()=>$('scanner').close();
+$('scanner').onclose=stop;
+
+/* ---------- export ---------- */
+$('csv').onclick=async()=>{
+  const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  const data='\ufeff'+[['library','person',...FIELDS.filter(f=>f!=='owner'),'added'].join(','),...items.map(i=>[libOf(i)?.name,whoOf(i)?.name,...[...FIELDS.filter(f=>f!=='owner'),'added'].map(f=>i[f])].map(q).join(','))].join('\r\n');
+  try{await downloads.save({filename:'my-library.csv',data})}catch{note('The export was not saved.')}
+};
+
+/* ---------- a whole shelf in one photo ---------- */
+let importing=false,spines=[];
+async function bulk(todo,step){
+  let n=0,err=null;importing=true;
+  for(let k=0;k<todo.length&&!err;k+=100){
+    const part=todo.slice(k,k+100);
+    for(let t=0;;t++)try{await db.putMany(Object.fromEntries(part.map(d=>[newId(),make(d)])));n+=part.length;step(n);break}catch(e){if(t<3&&e?.code==='unavailable'){await new Promise(r=>setTimeout(r,1500*(t+1)));continue}err=e;break}
+  }
+  importing=false;render();return [n,err];
+}
+const SHELF=`These images show one shelf or stack of books, movies, TV sets, albums or video games. The first is the whole photo. Any others are closer crops of the same photo, so the same item can appear twice: list each physical item once, in order from top to bottom or left to right.
+Read each item from its spine or cover. Text may be sideways or upside down. List only items whose title you can actually read. Never fill in a title from color, series or neighbors.
+Use "low" confidence if any part of the title is blurred, hidden or a guess. Fill in the creator if it is printed or you are certain of it. Leave format empty unless you can tell.
+Count the items you can see but cannot read in "unread".
+Reply with only this JSON: {"items":[{"title":"","creator":"","type":"book|audiobook|movie|tv|music|game|other","format":"","platform":"console, for a video game only","year":"","confidence":"high|low"}],"unread":0}`;
+const jpeg=()=>new Promise(r=>cv.toBlob(r,'image/jpeg',.88));
+// The whole photo, plus overlapping close-ups so small spine text survives
+async function crops(f,max){
+  const i=await loadImage(f),w=i.naturalWidth,h=i.naturalHeight,out=[];draw(i,w,h,1500,0);out.push(await jpeg());
+  const n=Math.min(max-1,Math.max(w,h)>1800?3:2);
+  for(let k=0;k<n&&n>1;k++){
+    const wide=w>h,L=wide?w:h,len=L/n*1.3,at=Math.min(L-len,Math.max(0,L/n*k-L/n*.15)),sw=wide?len:w,sh=wide?h:len,z=Math.min(1,1400/Math.max(sw,sh));
+    cv.width=Math.round(sw*z);cv.height=Math.round(sh*z);cx.drawImage(i,wide?at:0,wide?0:at,sw,sh,0,0,cv.width,cv.height);out.push(await jpeg());
+  }
+  return out;
+}
+$('stack').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;stop();
+  let imgs;try{imgs=await crops(f,limits?.images?.maxCount||1)}catch{return say('That photo could not be opened. Try another one.')}
+  say('Reading the shelf. This can take a minute.');$('stackl').style.opacity=.5;$('stack').disabled=true;
+  try{
+    const r=await sample.json(SHELF,{images:imgs}),got=(Array.isArray(r?.items)?r.items:[]).filter(x=>x&&str(x.title)).slice(0,150);
+    if(!got.length)say('No titles could be read. Try closer, with more light and the spines straight on.');
+    else{say('');openShelf(got,+r.unread||0)}
+  }catch(e){say(e?.code==='rate_limited'?'You reached a usage limit. Try again later.':['not_granted','sampling_disabled','images_unavailable'].includes(e?.code)?'Photo reading is not available here.':'That photo did not go through. Try again, or photograph fewer items at once.')}
+  $('stackl').style.opacity='';$('stack').disabled=false;
+};
+function openShelf(got,unread){
+  const only=$('only').checked;let have=0;
+  spines=got.map(x=>{
+    const d={...tidy(x),state:x.confidence==='high'?'ok':'check'},h=byTitle(d).filter(i=>i.status!=='want'),same=h.some(i=>kindOf(i.type)===d.type&&near(i.format,d.format)&&near(consoleOf(i.platform),d.platform));
+    if(h.length)have++;
+    const li=el('li'),c=el('input'),box=el('div'),t=el('input');c.type='checkbox';c.checked=!same&&!only;c.setAttribute('aria-label','Add '+d.title);c.onchange=tally;
+    t.value=d.title;t.maxLength=300;t.setAttribute('aria-label','Title');t.oninput=()=>{d.title=t.value.trim();d.state='ok';tally()};
+    box.append(t);const sub=[d.creator,d.platform,d.format,TYPES[d.type]].filter(Boolean).join(', ');if(sub)box.append(el('small','',sub));
+    if(h.length)box.append(el('small','',list(h)));
+    if(d.state==='check')box.append(el('small','f','Hard to read, so check this title'));
+    li.append(c,box);return {d,c,li}});
+  $('srows').replaceChildren(...spines.map(s=>s.li));
+  $('smsg').textContent='Read '+got.length+' title'+(got.length>1?'s':'')+(have?', '+have+' already in your libraries':'')+'.'+(unread?' Could not read '+unread+' more, so scan '+(unread>1?'those':'that one')+' separately.':'')+' Fix any mistakes, untick what you don’t want, then add.';
+  $('sfoot').hidden=!canWrite;tally();$('shelfd').showModal();$('shelfd').scrollTop=0;
+}
+const picked=()=>spines.filter(s=>s.c.checked&&s.d.title);
+function tally(){const n=picked().length;$('sgo').disabled=!n;$('sgo').textContent=n?'Add '+n+(mine()?' for '+mine().name:''):'Nothing ticked'}
+$('sgo').onclick=()=>asMe(async()=>{
+  const todo=picked();$('sgo').disabled=true;
+  const [n,err]=await bulk(todo.map(s=>s.d),n=>$('sgo').textContent='Adding '+n+' of '+todo.length);
+  if(err){todo.slice(0,n).forEach(s=>{s.c.checked=false;s.li.remove()});spines=spines.filter(s=>!todo.slice(0,n).includes(s));tally();$('smsg').textContent='Added '+n+' of '+todo.length+', then the connection dropped. Tap Add to finish the rest.';return}
+  $('shelfd').close();say('Added '+n+' item'+(n>1?'s':'')+(mine()?' for '+mine().name:'')+'.');
+});
+$('sfclose').onclick=()=>$('shelfd').close();
+
+/* ---------- import ---------- */
+function rows(t){
+  t=t.replace(/^\ufeff/,'');const one=t.split('\n',1)[0],sep=['\t',';',','].map(c=>[one.split(c).length,c]).sort((a,b)=>b[0]-a[0])[0][1];
+  const out=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"'&&!f.trim())q=true,f='';else if(c===sep){row.push(f);f=''}else if(c==='\n'){row.push(f);out.push(row);row=[];f=''}else if(c!=='\r')f+=c}
+  row.push(f);out.push(row);
+  return out.map(r=>r.map(c=>{const m=c.match(/^=HYPERLINK\(.*"([^"]*)"\)$/i);return (m?m[1]:c).trim()})).filter(r=>r.some(Boolean));
+}
+function parseList(t){
+  const rs=rows(t);if(!rs.length)return [];
+  const h=rs[0].map(c=>c.toLowerCase().replace(/[^a-z]/g,'')),find=re=>h.findIndex(c=>re.test(c)),ti=find(/^(title|name|booktitle|producttitle|booktitles|titles)$/);
+  const at=(r,i)=>i<0?'':r[i]||'';
+  if(ti<0){const seen=rs.map(r=>({title:str(r[0]),creator:str(r.slice(1).join(', '))}));return seen.filter(x=>x.title)}
+  const au=find(/^(authors?|authornames?|writtenby|by|artists?|creators?|directors?)$/),ye=find(/year|releasedate|published|purchase(d)?date/),isbn=find(/^isbn(13)?$/);
+  return rs.slice(1).map(r=>({title:str(at(r,ti)),creator:str(at(r,au)),year:h[ye]&&!/purchase/.test(h[ye])?(at(r,ye).match(/\b(19|20)\d\d\b/)||[''])[0]:'',code:clean(at(r,isbn))})).filter(x=>x.title);
+}
+let found=[];
+function preview(){
+  const type=$('itype').value,all=parseList($('itext').value),seen=new Set(items.filter(i=>owner(i)===me&&kindOf(i.type)===type).map(i=>plain(i.title)||str(i.title)));
+  found=all.filter(x=>{const k=plain(x.title)||x.title;if(seen.has(k))return false;seen.add(k);return true}).map(x=>({...x,type}));
+  $('prev').textContent=all.length?'Found '+all.length+'. '+(all.length-found.length?all.length-found.length+' already listed. ':'')+(found.length?'First one: '+found[0].title+(found[0].creator?', '+found[0].creator:'')+'.':'Nothing new to add.'):'';
+  $('igo').disabled=!found.length;$('igo').textContent=found.length?'Import '+found.length+(mine()?' for '+mine().name:''):'Import';
+}
+$('itext').oninput=$('itype').onchange=preview;
+$('ifile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>5e6||/\.xlsx?$/i.test(f.name)){$('prev').textContent='Save that spreadsheet as a CSV file first, then choose it here.';return}$('itext').value=await f.text();preview()};
+$('import').onclick=()=>asMe(()=>{$('itext').value='';preview();$('importer').showModal()});
+$('iclose').onclick=()=>$('importer').close();
+$('igo').onclick=async()=>{
+  const todo=found.slice();['igo','itext','itype','me'].forEach(i=>$(i).disabled=true);let n=0,err=null;
+  [n,err]=await bulk(todo,n=>$('prev').textContent='Imported '+n+' of '+todo.length+'. Keep this page open.');
+  ['itext','itype','me'].forEach(i=>$(i).disabled=false);render();preview();
+  $('prev').textContent=err?'Stopped after '+n+' of '+todo.length+'. Tap Import to carry on with the rest.':'Done. Imported '+n+'.';if(!err)$('itext').value='',$('igo').disabled=true;
+};
+
+/* ---------- start ---------- */
+async function start(old){
+  render();
+  sample=moon;db=moon.db;$('csv').hidden=false;
+  downloads={save:async({filename,data})=>{const a=el('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}};
+  const slow=setTimeout(()=>{if(!ready)$('count').textContent='Still trying to reach your library…'},10000);
+  const got={};let opened=false;
+  const lost=()=>{clearTimeout(slow);$('count').textContent='Your library could not be reached. Reload the page to try again.';['scan','byhand','import','manage'].forEach(i=>$(i).disabled=true)};
+  const show=(k,s)=>{
+    if(!s.metadata.fromCache)got[k]=true;
+    if(got.items&&got.libs&&!opened){opened=ready=true;clearTimeout(slow);['scan','byhand','import'].forEach(i=>$(i).disabled=false);
+      // Lookups cut off by closing the page
+      if(canWrite)items.forEach(i=>{if(i.state==='pending'&&Date.now()-Date.parse(i.added)>6e5)save(i.id,{state:'missing'})});
+      if(old?.form){render();edit(items.find(i=>i.id===old.id)||null,old.form)}}
+    if(!importing)render();
+  };
+  db.collection('libraries').onSnapshot(s=>{libs=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>str(a.created).localeCompare(str(b.created)));show('libs',s)},lost);
+  col().onSnapshot(s=>{items=s.docs.map(d=>({...d.data(),id:d.id}));show('items',s)},lost);
+}
+start().then(()=>moon.start(note));
+}
+</script>
+</body>
+</html>
